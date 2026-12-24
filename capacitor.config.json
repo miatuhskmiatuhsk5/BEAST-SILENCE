@@ -1,0 +1,9 @@
+{
+  "appId": "com.beastsilence.music",
+  "appName": "BEAST SILENCE",
+  "webDir": "www",
+  "server": {
+    "url": "https://miatuhskmiatuhsk5.github.io/BEAST-SILENCE/",
+    "cleartext": false
+  }
+}
