@@ -30,11 +30,26 @@ jobs:
           npx capacitor-assets generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000'
       - name: Sync
         run: npx cap sync android
+      - name: Mirror for libraries
+        run: |
+          mkdir -p ~/.gradle
+          cat > ~/.gradle/init.gradle <<'EOF'
+          allprojects {
+            buildscript { repositories { maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' } } }
+            repositories { maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' } }
+          }
+          EOF
       - name: Build
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          n=0
+          until ./gradlew assembleDebug --no-daemon; do
+            n=$((n+1))
+            if [ $n -ge 3 ]; then exit 1; fi
+            echo "Retrying in 45 seconds"
+            sleep 45
+          done
       - name: Name the file
         run: cp android/app/build/outputs/apk/debug/app-debug.apk BEAST-SILENCE.apk
       - name: Publish
