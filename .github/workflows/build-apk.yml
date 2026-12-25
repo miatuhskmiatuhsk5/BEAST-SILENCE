@@ -30,6 +30,8 @@ jobs:
           npx capacitor-assets generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000'
       - name: Sync
         run: npx cap sync android
+      - name: Add phone features
+        run: python3 apk-patch.py
       - name: Mirror for libraries
         run: |
           mkdir -p ~/.gradle
