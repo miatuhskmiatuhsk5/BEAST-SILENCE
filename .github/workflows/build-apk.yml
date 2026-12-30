@@ -26,14 +26,14 @@ jobs:
       - name: Make icons
         run: |
           mkdir -p assets
-          cp 17826.png assets/icon-only.png
+          cp beast-icon.png assets/icon-only.png
           npx capacitor-assets generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000'
       - name: Sync
         run: npx cap sync android
       - name: Fixed key
         run: base64 -d debug.keystore.b64 > debug.keystore
       - name: Add phone features
-        run: python3 apk-patch.py
+        run: python3 apk-patch.py && python3 card.py
       - name: Mirror for libraries
         run: |
           mkdir -p ~/.gradle
