@@ -363,4 +363,15 @@ assert n==1
 imp=['graphics.'+x for x in 'Bitmap BitmapFactory Canvas LinearGradient Paint Path Rect RectF Shader Typeface'.split()]+['media.MediaMetadataRetriever','net.Uri','widget.RemoteViews']
 s=s.replace('import android.app.Notification;',''.join('import android.%s;\n'%i for i in imp)+'import android.app.Notification;',1)
 open(p,'w').write(s)
+# app icon: point the app straight at our own picture
+import shutil
+res=base+'/res'
+for d in ['drawable-nodpi','drawable','drawable-anydpi-v26']: os.makedirs(res+'/'+d,exist_ok=True)
+shutil.copy('beast-icon.png',res+'/drawable-nodpi/bsm_logo.png')
+open(res+'/drawable/bsm_ic.xml','w').write('<bitmap xmlns:android="http://schemas.android.com/apk/res/android" android:src="@drawable/bsm_logo"/>')
+open(res+'/drawable-anydpi-v26/bsm_ic.xml','w').write('<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@android:color/black"/><foreground><inset android:drawable="@drawable/bsm_logo" android:inset="16.7%"/></foreground></adaptive-icon>')
+mf=base+'/AndroidManifest.xml'; m=open(mf).read()
+m=re.sub(r'\s+android:(icon|roundIcon)="[^"]*"','',m)
+m=m.replace('<application','<application android:icon="@drawable/bsm_ic" android:roundIcon="@drawable/bsm_ic"',1)
+open(mf,'w').write(m)
 print('CARD OK')
