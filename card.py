@@ -36,6 +36,12 @@ btn('Close',function(){v.style.display='none'});
 o.onclick=function(){document.getElementById('sh').className='sh';v.style.display='block'}})();
 (function(){if(window.__lt)return;window.__lt=1;var c=document.createElement('style');c.textContent='*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}';document.head.appendChild(c);var held=[];
 document.addEventListener('visibilitychange',function(){if(document.hidden){held=[].filter.call(document.querySelectorAll('video'),function(v){return !v.paused});held.forEach(function(v){v.pause()})}else{held.forEach(function(v){v.play().catch(function(){})});held=[]}})})();
+(function(){if(window.__id)return;var n=document.querySelector('nav.nav');if(!n)return;window.__id=1;
+var q=n.querySelector('[data-v=search]');if(q)q.style.display='none';
+var b=document.createElement('button');b.innerHTML='<i style="font-style:normal;font-size:24px">&#128100;</i>MY ID';n.appendChild(b);
+b.onclick=function(e){e.stopPropagation();var id='';try{id=B.id||localStorage.getItem('bsm_id')||''}catch(x){id=localStorage.getItem('bsm_id')||''}
+open('<h3>MY ID</h3><div class="tx" style="font-size:20px;font-weight:800;text-align:center;margin:10px 0;user-select:all">'+id+'</div><div class="tx" style="margin-bottom:8px">COPY YOUR ID AND SEND IT TO THE OWNER TO BUY A BIRD. THEN ENTER THE CODE YOU GET.</div><div class="row"><button class="b" id="idc">COPY ID</button><button class="b" id="idr">ENTER CODE</button><button class="b g" id="fc">CLOSE</button></div>');
+document.getElementById('idc').onclick=function(){owCopy(id,'ID COPIED')};document.getElementById('idr').onclick=function(){redeemSheet()};document.getElementById('fc').onclick=close}})();
 (function(){if(window.__th)return;var P=window.Capacitor&&Capacitor.Plugins.BSM,t=document.getElementById('th');if(!P||!t)return;window.__th=1;var last='';
 setInterval(function(){var m=/url\(["']?(.*?)["']?\)/.exec(t.style.backgroundImage||''),u=m?m[1]:'';if(!u||u===last)return;last=u;var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var c=document.createElement('canvas');c.width=290;c.height=396;var g=c.getContext('2d'),k=Math.max(290/i.width,396/i.height);g.drawImage(i,(290-i.width*k)/2,(396-i.height*k)/2,i.width*k,i.height*k);try{P.pic({side:'art',data:c.toDataURL('image/jpeg',.9).split(',')[1]})}catch(e){}};i.src=u},1000)})();
 (function(){if(window.__vd)return;var m=document.getElementById('vm'),w=document.getElementById('vmv');if(!m||!w)return;window.__vd=1;var P=window.Capacitor&&Capacitor.Plugins.BSM,st=[],open=false,show=false;
