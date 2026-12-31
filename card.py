@@ -10,10 +10,11 @@ def row(h,cells):
     return x+'</LinearLayout>'
 open(base+'/res/layout/bsm_big.xml','w').write('<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content"><ImageView android:id="@+id/bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true"/><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignTop="@id/bg" android:layout_alignBottom="@id/bg" android:orientation="vertical" android:weightSum="566">'
 +row(100,[('close',0)] and [(None,890),('close',110)])+row(145,[(None,1000)])+row(95,[(None,340),('shuf',90),('prev',85),('play',80),('next',80),('rep',85),(None,240)])+row(226,[(None,1000)])+'</LinearLayout></RelativeLayout>')
-open(base+'/assets/edit.js','w').write(r'''(function(){if(window.__ed||!window.Capacitor)return;var P=Capacitor.Plugins.BSM;var hdr=document.querySelector('header .ir');if(!P||!hdr)return;window.__ed=1;
+open(base+'/assets/edit.js','w').write(r'''(function(){if(window.__ed||!window.Capacitor)return;var P=Capacitor.Plugins.BSM;var bx=document.getElementById('box');if(!P||!bx)return;window.__ed=1;
 function el(t,css,txt){var e=document.createElement(t);e.style.cssText=css||'';if(txt)e.textContent=txt;return e}
 var B='margin:6px;padding:10px 14px;border-radius:20px;border:2px solid #ff2bd6;background:#18041e;color:#fff;font-size:15px';
-var o=el('button','font-size:22px',String.fromCodePoint(128444));o.className='ib';o.setAttribute('aria-label','Card Photo');hdr.appendChild(o);
+var o=el('button','display:block;width:100%;margin:6px 0 10px;padding:11px;border-radius:18px;border:2px solid #ff2bd6;background:#18041e;color:#fff;font-size:14px;font-weight:700',String.fromCodePoint(128444)+' CARD PHOTO');o.id='cpb';
+new MutationObserver(function(){var g=document.getElementById('owg');if(g&&!document.getElementById('cpb'))g.parentNode.insertBefore(o,g)}).observe(bx,{childList:true,subtree:true});
 var v=el('div','display:none;position:fixed;inset:0;z-index:99999;background:#0c0212;color:#fff;text-align:center;padding:40px 8px;overflow:auto');document.body.appendChild(v);
 var cv=el('canvas','max-width:96%;max-height:45vh;touch-action:none;border:2px solid #ff2bd6'),g=cv.getContext('2d');
 var side='right',im=null,z=1,x=0,y=0,last=null;
@@ -27,26 +28,30 @@ var r=el('input','width:90%;margin:14px 0');r.type='range';r.min=1;r.max=4;r.ste
 cv.onpointerdown=function(e){last=e;cv.setPointerCapture(e.pointerId)};cv.onpointerup=function(){last=null};
 cv.onpointermove=function(e){if(!last)return;var k=cv.width/cv.clientWidth;x+=(e.clientX-last.clientX)*k;y+=(e.clientY-last.clientY)*k;last=e;draw(1)};
 function btn(t,fn){var b=el('button',B,t);b.onclick=fn;v.appendChild(b)}
-btn('Choose Left Photo',function(){pick('left')});btn('Choose Right Photo',function(){pick('right')});
+btn('Choose Right Photo',function(){pick('right')});
 v.appendChild(el('div','margin:8px','Drag to move, use the slider to zoom'));v.appendChild(cv);v.appendChild(r);v.appendChild(f);
 btn('Save',function(){if(!im)return;draw();P.pic({side:side,data:cv.toDataURL('image/jpeg',.88).split(',')[1]}).then(function(){alert('Photo saved')});draw(1)});
 btn('Use Default',function(){P.pic({side:side,data:''}).then(function(){alert('Default restored')})});
 btn('Close',function(){v.style.display='none'});
-o.onclick=function(){v.style.display='block'};window.__cb=o})();
+o.onclick=function(){document.getElementById('sh').className='sh';v.style.display='block'}})();
+(function(){if(window.__lt)return;window.__lt=1;var c=document.createElement('style');c.textContent='*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}';document.head.appendChild(c);var held=[];
+document.addEventListener('visibilitychange',function(){if(document.hidden){held=[].filter.call(document.querySelectorAll('video'),function(v){return !v.paused});held.forEach(function(v){v.pause()})}else{held.forEach(function(v){v.play().catch(function(){})});held=[]}})})();
+(function(){if(window.__th)return;var P=window.Capacitor&&Capacitor.Plugins.BSM,t=document.getElementById('th');if(!P||!t)return;window.__th=1;var last='';
+setInterval(function(){var m=/url\(["']?(.*?)["']?\)/.exec(t.style.backgroundImage||''),u=m?m[1]:'';if(!u||u===last)return;last=u;var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var c=document.createElement('canvas');c.width=290;c.height=396;var g=c.getContext('2d'),k=Math.max(290/i.width,396/i.height);g.drawImage(i,(290-i.width*k)/2,(396-i.height*k)/2,i.width*k,i.height*k);try{P.pic({side:'art',data:c.toDataURL('image/jpeg',.9).split(',')[1]})}catch(e){}};i.src=u},1000)})();
 (function(){if(window.__vd)return;var m=document.getElementById('vm'),w=document.getElementById('vmv');if(!m||!w)return;window.__vd=1;var P=window.Capacitor&&Capacitor.Plugins.BSM,st=[],open=false,show=false;
 var c=document.createElement('style');c.textContent='#vm.open{z-index:99990!important;background:#000!important}#vm.open #vmv{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important;object-fit:contain!important;z-index:1}#vm.open #vmx{position:fixed!important;top:36px;left:12px;z-index:3}#vm.open #vmt{position:fixed!important;top:44px;left:76px;z-index:3}#vm.open #vmr{position:fixed!important;bottom:90px;left:0;right:0;justify-content:center;z-index:3}#vm.bsh #vmx,#vm.bsh #vmt,#vm.bsh #vmr{display:none!important}';document.head.appendChild(c);
 function ui(on){show=on;w.controls=on;m.classList.toggle('bsh',!on)}
 w.addEventListener('click',function(e){e.preventDefault();ui(!show)});
-new MutationObserver(function(){var n=m.classList.contains('open');if(n==open)return;open=n;if(n){st=[].filter.call(document.querySelectorAll('video'),function(x){return x!==w&&!x.paused});st.forEach(function(x){x.pause()});ui(false)}else{st.forEach(function(x){x.play().catch(function(){})})}if(window.__cb)window.__cb.style.display=n?'none':'';if(P)P.full({on:n})}).observe(m,{attributes:true,attributeFilter:['class']})})()''')
+new MutationObserver(function(){var n=m.classList.contains('open');if(n==open)return;open=n;if(n){st=[].filter.call(document.querySelectorAll('video'),function(x){return x!==w&&!x.paused});st.forEach(function(x){x.pause()});ui(false)}else{st.forEach(function(x){x.play().catch(function(){})})}if(P)P.full({on:n})}).observe(m,{attributes:true,attributeFilter:['class']})})()''')
 
 p=jd+'/BsmPlugin.java'; s=open(p).read()
 new=r'''    static BsmPlugin self;
-    static final String HOOK = "(function(){if(window.__c)return;var a=document.getElementById('au'),P=window.Capacitor&&Capacitor.Plugins.BSM;if(!a||!P)return;window.__c=1;function s(){if(!a.currentSrc)return;var g=function(i){var e=document.getElementById(i);return e?e.textContent:''},c=null;try{c=curS()}catch(e){}P.card({on:!a.paused,title:c&&c.name||g('now')||'SONG',artist:g('sub'),src:a.currentSrc,pos:Math.floor(a.currentTime||0),dur:Math.floor(a.duration||0)})}['play','pause','loadedmetadata','seeked'].forEach(function(e){a.addEventListener(e,s)});setInterval(function(){if(!a.paused)s()},3000);s()})()";
+    static final String HOOK = "(function(){if(window.__c)return;var a=document.getElementById('au'),P=window.Capacitor&&Capacitor.Plugins.BSM;if(!a||!P)return;window.__c=1;function s(){if(!a.currentSrc)return;var g=function(i){var e=document.getElementById(i);return e?e.textContent:''},c=null;try{c=curS()}catch(e){}P.card({on:!a.paused,title:c&&c.name||g('now')||'SONG',artist:g('sub'),src:a.currentSrc,pos:Math.floor(a.currentTime||0),dur:Math.floor(a.duration||0)})}['play','pause','loadedmetadata','seeked'].forEach(function(e){a.addEventListener(e,s)});setInterval(function(){if(!a.paused)s()},1000);s()})()";
 
     static void js(final String code) {
         if (self == null) return;
         final android.webkit.WebView w = self.getBridge().getWebView();
-        w.post(new Runnable() { public void run() { w.evaluateJavascript(code, null); } });
+        w.post(new Runnable() { public void run() { w.onResume(); w.resumeTimers(); w.dispatchWindowVisibilityChanged(0); w.evaluateJavascript(code, null); } });
     }
 
     @Override
@@ -69,7 +74,7 @@ new=r'''    static BsmPlugin self;
 
     @PluginMethod
     public void pic(PluginCall call) {
-        java.io.File f = new java.io.File(getContext().getFilesDir(), "left".equals(call.getString("side")) ? "left.jpg" : "right.jpg");
+        java.io.File f = new java.io.File(getContext().getFilesDir(), "art".equals(call.getString("side")) ? "art.jpg" : "right.jpg");
         String d = call.getString("data", "");
         try {
             if (d.length() == 0) f.delete();
@@ -130,7 +135,6 @@ draw=r'''    Bitmap thumb, photo, other, mine;
     int pos = 0, dur = 0, idx = -1;
 
     void load() {
-        idx++;
         try {
             java.io.InputStream in = getAssets().open(String.format(java.util.Locale.US, "cards/card%02d.jpg", idx % 20 + 1));
             photo = BitmapFactory.decodeStream(in);
@@ -143,7 +147,7 @@ draw=r'''    Bitmap thumb, photo, other, mine;
             in.close();
         } catch (Exception e) {
         }
-        thumb = BitmapFactory.decodeFile(getFilesDir() + "/left.jpg");
+        thumb = null;
         mine = BitmapFactory.decodeFile(getFilesDir() + "/right.jpg");
         if (thumb == null) try {
             String u = Uri.parse(src).getQueryParameter("u");
@@ -177,15 +181,20 @@ draw=r'''    Bitmap thumb, photo, other, mine;
                 @Override
                 public void onStop() { BsmPlugin.js("document.getElementById('au').pause()"); }
                 @Override
-                public void onSkipToNext() { BsmPlugin.js("document.getElementById('next').click()"); }
+                public void onSkipToNext() { BsmPlugin.js("step(1)"); }
                 @Override
-                public void onSkipToPrevious() { BsmPlugin.js("document.getElementById('prev').click()"); }
+                public void onFastForward() { BsmPlugin.js("step(1)"); }
+                @Override
+                public void onRewind() { BsmPlugin.js("step(-1)"); }
+                @Override
+                public void onSkipToPrevious() { BsmPlugin.js("step(-1)"); }
             }, new android.os.Handler(android.os.Looper.getMainLooper()));
             ms.setActive(true);
         }
         ms.setPlaybackState(new android.media.session.PlaybackState.Builder()
                 .setActions(android.media.session.PlaybackState.ACTION_PLAY | android.media.session.PlaybackState.ACTION_PAUSE
                         | android.media.session.PlaybackState.ACTION_PLAY_PAUSE | android.media.session.PlaybackState.ACTION_STOP
+                        | android.media.session.PlaybackState.ACTION_FAST_FORWARD | android.media.session.PlaybackState.ACTION_REWIND
                         | android.media.session.PlaybackState.ACTION_SKIP_TO_NEXT | android.media.session.PlaybackState.ACTION_SKIP_TO_PREVIOUS)
                 .setState(on ? android.media.session.PlaybackState.STATE_PLAYING : android.media.session.PlaybackState.STATE_PAUSED, pos * 1000L, on ? 1f : 0f)
                 .build());
@@ -238,9 +247,9 @@ draw=r'''    Bitmap thumb, photo, other, mine;
     }
 
     Bitmap card() {
-        Bitmap out = Bitmap.createBitmap(800, 453, Bitmap.Config.ARGB_8888);
+        Bitmap out = Bitmap.createBitmap(640, 362, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
-        c.scale(0.8f, 0.8f);
+        c.scale(0.64f, 0.64f);
         Paint p = new Paint(1);
         RectF all = new RectF(12, 12, 988, 446);
         Path clip = new Path();
@@ -264,7 +273,8 @@ draw=r'''    Bitmap thumb, photo, other, mine;
         tc.addRoundRect(t, 30, 30, Path.Direction.CW);
         c.save();
         c.clipPath(tc);
-        Bitmap left = thumb != null ? thumb : other;
+        Bitmap art = BitmapFactory.decodeFile(getFilesDir() + "/art.jpg");
+        Bitmap left = art != null ? art : thumb;
         if (left != null) crop(c, left, t);
         c.restore();
         frame(c, t, 30);
@@ -360,6 +370,7 @@ start=r'''    public int onStartCommand(Intent intent, int flags, int startId) {
             String n = intent.getStringExtra("src");
             if (n != null && !n.equals(src)) {
                 src = n;
+                idx++;
                 load();
             }
         }
