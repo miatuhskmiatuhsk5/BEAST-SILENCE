@@ -10,16 +10,16 @@ def row(h,cells):
     return x+'</LinearLayout>'
 open(base+'/res/layout/bsm_big.xml','w').write('<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content"><ImageView android:id="@+id/bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true"/><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignTop="@id/bg" android:layout_alignBottom="@id/bg" android:orientation="vertical" android:weightSum="566">'
 +row(100,[('close',0)] and [(None,890),('close',110)])+row(145,[(None,1000)])+row(95,[(None,340),('shuf',90),('prev',85),('play',80),('next',80),('rep',85),(None,240)])+row(226,[(None,1000)])+'</LinearLayout></RelativeLayout>')
-open(base+'/assets/edit.js','w').write(r'''(function(){if(window.__ed||!window.Capacitor)return;var P=Capacitor.Plugins.BSM;if(!P||!document.body)return;window.__ed=1;
+open(base+'/assets/edit.js','w').write(r'''(function(){if(window.__ed||!window.Capacitor)return;var P=Capacitor.Plugins.BSM;var hdr=document.querySelector('header .ir');if(!P||!hdr)return;window.__ed=1;
 function el(t,css,txt){var e=document.createElement(t);e.style.cssText=css||'';if(txt)e.textContent=txt;return e}
 var B='margin:6px;padding:10px 14px;border-radius:20px;border:2px solid #ff2bd6;background:#18041e;color:#fff;font-size:15px';
-var o=el('button','position:fixed;right:10px;bottom:150px;z-index:99998;'+B,'\u{1F5BC} कार्ड फ़ोटो');document.body.appendChild(o);
+var o=el('button','font-size:22px',String.fromCodePoint(128444));o.className='ib';o.setAttribute('aria-label','Card Photo');hdr.appendChild(o);
 var v=el('div','display:none;position:fixed;inset:0;z-index:99999;background:#0c0212;color:#fff;text-align:center;padding:40px 8px;overflow:auto');document.body.appendChild(v);
 var cv=el('canvas','max-width:96%;max-height:45vh;touch-action:none;border:2px solid #ff2bd6'),g=cv.getContext('2d');
 var side='right',im=null,z=1,x=0,y=0,last=null;
 function draw(guide){g.fillStyle='#18041e';g.fillRect(0,0,cv.width,cv.height);if(!im)return;var k=Math.max(cv.width/im.width,cv.height/im.height)*z,w=im.width*k,h=im.height*k;
 x=Math.min(0,Math.max(cv.width-w,x));y=Math.min(0,Math.max(cv.height-h,y));g.drawImage(im,x,y,w,h);
-if(guide&&side=='right'){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(20,19,290,396);g.fillStyle='#fff';g.font='30px sans-serif';g.fillText('थंबनेल यहाँ',80,225)}}
+if(guide&&side=='right'){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(20,19,290,396);g.fillStyle='#fff';g.font='30px sans-serif';g.fillText('Thumbnail here',80,225)}}
 function pick(s){side=s;cv.width=s=='right'?976:290;cv.height=s=='right'?434:396;im=null;draw();f.value='';f.click()}
 var f=el('input','display:none');f.type='file';f.accept='image/*';
 f.onchange=function(){var i=new Image();i.onload=function(){im=i;z=1;r.value=1;var k=Math.max(cv.width/i.width,cv.height/i.height);x=(cv.width-i.width*k)/2;y=(cv.height-i.height*k)/2;draw(1)};i.src=URL.createObjectURL(f.files[0])};
@@ -27,11 +27,11 @@ var r=el('input','width:90%;margin:14px 0');r.type='range';r.min=1;r.max=4;r.ste
 cv.onpointerdown=function(e){last=e;cv.setPointerCapture(e.pointerId)};cv.onpointerup=function(){last=null};
 cv.onpointermove=function(e){if(!last)return;var k=cv.width/cv.clientWidth;x+=(e.clientX-last.clientX)*k;y+=(e.clientY-last.clientY)*k;last=e;draw(1)};
 function btn(t,fn){var b=el('button',B,t);b.onclick=fn;v.appendChild(b)}
-btn('बाईं फ़ोटो चुनें',function(){pick('left')});btn('दाईं फ़ोटो चुनें',function(){pick('right')});
-v.appendChild(el('div','margin:8px','उँगली से खिसकाएँ, नीचे की लाइन से बड़ा-छोटा करें'));v.appendChild(cv);v.appendChild(r);v.appendChild(f);
-btn('सेव करें',function(){if(!im)return;draw();P.pic({side:side,data:cv.toDataURL('image/jpeg',.88).split(',')[1]}).then(function(){alert('सेव हो गई')});draw(1)});
-btn('नमूना वापस',function(){P.pic({side:side,data:''}).then(function(){alert('नमूना लग गया')})});
-btn('बंद करें',function(){v.style.display='none'});
+btn('Choose Left Photo',function(){pick('left')});btn('Choose Right Photo',function(){pick('right')});
+v.appendChild(el('div','margin:8px','Drag to move, use the slider to zoom'));v.appendChild(cv);v.appendChild(r);v.appendChild(f);
+btn('Save',function(){if(!im)return;draw();P.pic({side:side,data:cv.toDataURL('image/jpeg',.88).split(',')[1]}).then(function(){alert('Photo saved')});draw(1)});
+btn('Use Default',function(){P.pic({side:side,data:''}).then(function(){alert('Default restored')})});
+btn('Close',function(){v.style.display='none'});
 o.onclick=function(){v.style.display='block'};window.__cb=o})();
 (function(){if(window.__vd)return;var m=document.getElementById('vm'),w=document.getElementById('vmv');if(!m||!w)return;window.__vd=1;var P=window.Capacitor&&Capacitor.Plugins.BSM,st=[],open=false,show=false;
 var c=document.createElement('style');c.textContent='#vm.open{z-index:99990!important;background:#000!important}#vm.open #vmv{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important;object-fit:contain!important;z-index:1}#vm.open #vmx{position:fixed!important;top:36px;left:12px;z-index:3}#vm.open #vmt{position:fixed!important;top:44px;left:76px;z-index:3}#vm.open #vmr{position:fixed!important;bottom:90px;left:0;right:0;justify-content:center;z-index:3}#vm.bsh #vmx,#vm.bsh #vmt,#vm.bsh #vmr{display:none!important}';document.head.appendChild(c);
@@ -118,6 +118,12 @@ s,n=re.subn(r'    @PluginMethod\s+public void setPlaying.*?(?=    private String
 assert n==1; open(p,'w').write(s)
 
 p=jd+'/MusicService.java'; s=open(p).read()
+# top section (silent), so the phone is more likely to show it already open
+assert 'IMPORTANCE_LOW' in s
+s=s.replace('"bsm_play"','"bsm_play2"')
+s,n=re.subn(r'(\n\s*)(\w+)\.createNotificationChannel\((\w+)\);',lambda m:m[1]+m[3]+'.setSound(null, null);'+m[1]+m[2]+'.createNotificationChannel('+m[3]+');',s)
+s=s.replace('IMPORTANCE_LOW','IMPORTANCE_DEFAULT')
+print('channel',n)
 draw=r'''    Bitmap thumb, photo, other, mine;
     String src = "", artist = "";
     boolean on = true;
@@ -247,7 +253,7 @@ draw=r'''    Bitmap thumb, photo, other, mine;
             crop(c, photo, all);
             crop(c, photo, new RectF(310, 12, 988, 446));
         }
-        p.setShader(new android.graphics.RadialGradient(470, 120, 300, 0x88000000, 0, Shader.TileMode.CLAMP));
+        p.setShader(new android.graphics.RadialGradient(470, 150, 330, 0xbb000000, 0, Shader.TileMode.CLAMP));
         c.drawRect(all, p);
         p.setShader(new LinearGradient(0, 360, 0, 446, 0, 0xaa000000, Shader.TileMode.CLAMP));
         c.drawRect(12, 360, 988, 446, p);
