@@ -54,10 +54,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 /* NIGHT SUKOON: the LOVE circle gets a new name, and uploaded songs go into it */
-(function(){var box=document.getElementById('cats');if(!box)return;
+['cats','cats2'].forEach(function(id){var box=document.getElementById(id);if(!box)return;
 function r(){[].forEach.call(box.querySelectorAll('.cat>div:last-child'),function(d){if(d.textContent.trim()==='LOVE'){d.textContent='NIGHT SUKOON';d.style.cssText='white-space:normal;overflow:visible;font-size:10px;line-height:1.3;text-align:center'}})}
 new MutationObserver(r).observe(box,{childList:true,subtree:true});r();
-var p=window.put;if(p)window.put=function(o){if(o&&o.personal&&!o.cat)o.cat='LOVE';return p.apply(this,arguments)}})();
+});
 
 /* uploaded songs live only inside NIGHT SUKOON, including the ones already saved */
 (function(){var st=document.createElement('style');st.textContent='#g4{display:none!important}';document.head.appendChild(st);
