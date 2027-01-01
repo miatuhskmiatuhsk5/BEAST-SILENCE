@@ -62,3 +62,50 @@ var p=window.put;if(p)window.put=function(o){if(o&&o.personal&&!o.cat)o.cat='LOV
 /* uploaded songs live only inside NIGHT SUKOON, including the ones already saved */
 (function(){var st=document.createElement('style');st.textContent='#g4{display:none!important}';document.head.appendChild(st);
 setInterval(function(){try{var n=0;items.forEach(function(s){if(s.personal&&s.cat!=='LOVE'){s.cat='LOVE';put(s);n++}});if(n)render()}catch(e){}},2000)})();
+
+/* EMOTE SHOP: emotes that appear at chosen times of a song */
+(function(){var au=document.getElementById('au'),box=document.getElementById('box'),np=document.getElementById('np');if(!au||!box)return;
+var EM=[{id:'e1',name:'ROSE PROPOSE',file:'emote1.webm'}],KEY='bsm_emo';
+function all(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function song(){try{return cid?String(cid):''}catch(e){return ''}}
+function list(){return all()[song()]||[]}
+function keep(l){var a=all();a[song()]=l;localStorage.setItem(KEY,JSON.stringify(a))}
+var v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+v.style.cssText='position:fixed;left:50%;top:48%;height:31vh;transform:translate(-50%,-50%);pointer-events:none;z-index:60;display:none;background:transparent';
+document.body.appendChild(v);
+var on=false,prev=0,playing='';
+function hide(){on=false;v.pause();v.style.display='none'}
+function show(id){var e=EM.filter(function(x){return x.id===id})[0]||EM[0];if(v.getAttribute('src')!==e.file)v.src=e.file;v.currentTime=0;v.style.display='block';on=true;v.play().catch(function(){})}
+v.onended=hide;
+au.addEventListener('timeupdate',function(){var t=au.currentTime,s=song();if(s!==playing){playing=s;prev=0;hide()}
+if(!au.paused&&t>prev&&t-prev<2)list().forEach(function(m){var at=m.end?au.duration-m.t:m.t;if(at>prev&&at<=t||(prev===0&&at===0))show(m.e)});prev=t});
+au.addEventListener('pause',function(){if(on)v.pause()});au.addEventListener('play',function(){if(on)v.play().catch(function(){})});
+au.addEventListener('ended',hide);au.addEventListener('emptied',function(){prev=0;hide()});
+function fmt(s){return Math.floor(s/60)+':'+('0'+Math.floor(s%60)).slice(-2)}
+function shop(){var l=list();
+open('<h3>EMOTE SHOP</h3><div class="tx" style="text-align:center">ROSE PROPOSE (FREE SAMPLE)</div><video src="emote1.webm" autoplay loop muted playsinline style="display:block;height:150px;margin:4px auto"></video>'
++'<div class="tx">PLAY A SONG, THEN SET WHEN THE EMOTE APPEARS</div><div class="row" style="align-items:center"><input id="em" type="number" min="0" placeholder="MIN" style="width:70px;padding:8px"><input id="es" type="number" min="0" placeholder="SEC" style="width:70px;padding:8px"><button class="b" id="enow">CURRENT TIME</button></div>'
++'<div class="row"><button class="b" id="eadd">SAVE TIME</button><button class="b" id="eend">BEFORE END</button><button class="b" id="etry">PREVIEW</button></div>'
++l.map(function(m,i){return '<div class="row"><span class="tx">'+(m.end?fmt(m.t)+' BEFORE END':'AT '+fmt(m.t))+'</span><button class="b g" data-ed="'+i+'">DELETE</button></div>'}).join('')
++'<div class="row"><button class="b g" id="fc">CLOSE</button></div>');
+var $i=function(i){return document.getElementById(i)};
+function add(end){if(!song()){msg('PLAY A SONG FIRST');return}var t=(+$i('em').value||0)*60+(+$i('es').value||0);if(end&&!t)t=10;var n=list();n.push({t:t,e:'e1',end:end});keep(n);msg('EMOTE TIME SAVED');shop()}
+$i('enow').onclick=function(){var t=Math.floor(au.currentTime);$i('em').value=Math.floor(t/60);$i('es').value=t%60};
+$i('eadd').onclick=function(){add(0)};$i('eend').onclick=function(){add(1)};
+$i('etry').onclick=function(){close();show('e1')};$i('fc').onclick=close;
+[].forEach.call(box.querySelectorAll('[data-ed]'),function(b){b.onclick=function(){var n=list();n.splice(+b.dataset.ed,1);keep(n);shop()}})}
+var btn=document.createElement('button');btn.id='emb';btn.textContent='\uD83C\uDFAD EMOTE SHOP';
+btn.style.cssText='display:block;width:100%;margin:6px 0 10px;padding:11px;border-radius:18px;border:2px solid #ff2bd6;background:#18041e;color:#fff;font-size:14px;font-weight:700';
+btn.onclick=shop;
+new MutationObserver(function(){var g=document.getElementById('owg');if(g&&!document.getElementById('emb'))g.parentNode.insertBefore(btn,g)}).observe(box,{childList:true,subtree:true});
+
+/* player screen animations run only while a song is playing */
+var raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window),held={},hid=0,still=false;
+window.requestAnimationFrame=function(f){if(still){held[--hid]=f;return hid}return raf(f)};
+window.cancelAnimationFrame=function(i){if(i<0)delete held[i];else caf(i)};
+var css=document.createElement('style');css.textContent='html.stp #np,html.stp #np *,html.stp #np *::before,html.stp #np *::after,html.stp #bsqc{animation-play-state:paused!important}';document.head.appendChild(css);
+var stopped=[];
+setInterval(function(){var s=!!np&&au.paused&&np.getClientRects().length>0&&getComputedStyle(np).visibility!=='hidden';
+if(s){[].forEach.call(np.querySelectorAll('video'),function(x){if(!x.paused){x.pause();if(stopped.indexOf(x)<0)stopped.push(x)}})}
+if(s===still)return;still=s;document.documentElement.classList.toggle('stp',s);
+if(!s){var h=held;held={};for(var k in h)raf(h[k]);stopped.forEach(function(x){x.play().catch(function(){})});stopped=[]}},400)})();
