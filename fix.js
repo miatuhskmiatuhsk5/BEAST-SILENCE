@@ -58,3 +58,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 function r(){[].forEach.call(box.querySelectorAll('.cat>div:last-child'),function(d){if(d.textContent.trim()==='LOVE'){d.textContent='NIGHT SUKOON';d.style.cssText='white-space:normal;overflow:visible;font-size:10px;line-height:1.3;text-align:center'}})}
 new MutationObserver(r).observe(box,{childList:true,subtree:true});r();
 var p=window.put;if(p)window.put=function(o){if(o&&o.personal&&!o.cat)o.cat='LOVE';return p.apply(this,arguments)}})();
+
+/* uploaded songs live only inside NIGHT SUKOON, including the ones already saved */
+(function(){var st=document.createElement('style');st.textContent='#g4{display:none!important}';document.head.appendChild(st);
+setInterval(function(){try{var n=0;items.forEach(function(s){if(s.personal&&s.cat!=='LOVE'){s.cat='LOVE';put(s);n++}});if(n)render()}catch(e){}},2000)})();
