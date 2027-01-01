@@ -9,7 +9,7 @@ def row(h,cells):
         x+='<TextView %sandroid:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="%d"/>'%('android:id="@+id/%s" '%i if i else '',w)
     return x+'</LinearLayout>'
 open(base+'/res/layout/bsm_big.xml','w').write('<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content"><ImageView android:id="@+id/bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true"/><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignTop="@id/bg" android:layout_alignBottom="@id/bg" android:orientation="vertical" android:weightSum="566">'
-+row(100,[('close',0)] and [(None,890),('close',110)])+row(145,[(None,1000)])+row(95,[(None,340),('shuf',90),('prev',85),('play',80),('next',80),('rep',85),(None,240)])+row(226,[(None,1000)])+'</LinearLayout></RelativeLayout>')
++row(100,[(None,890),('close',110)])+row(180,[(None,1000)])+row(88,[(None,405),('shuf',100),('prev',100),('play',101),('next',101),('rep',100),(None,93)])+row(22,[(None,1000)])+row(50,[(None,440)]+[('k%d'%i,36) for i in range(12)]+[(None,128)])+row(126,[(None,1000)])+'</LinearLayout></RelativeLayout>')
 open(base+'/assets/edit.js','w').write(r'''(function(){if(window.__ed||!window.Capacitor)return;var P=Capacitor.Plugins.BSM;var bx=document.getElementById('box');if(!P||!bx)return;window.__ed=1;
 function el(t,css,txt){var e=document.createElement(t);e.style.cssText=css||'';if(txt)e.textContent=txt;return e}
 var B='margin:6px;padding:10px 14px;border-radius:20px;border:2px solid #ff2bd6;background:#18041e;color:#fff;font-size:15px';
@@ -38,9 +38,10 @@ o.onclick=function(){document.getElementById('sh').className='sh';v.style.displa
 document.addEventListener('visibilitychange',function(){if(document.hidden){held=[].filter.call(document.querySelectorAll('video'),function(v){return !v.paused});held.forEach(function(v){v.pause()})}else{held.forEach(function(v){v.play().catch(function(){})});held=[]}})})();
 (function(){if(window.__id)return;var n=document.querySelector('nav.nav');if(!n)return;window.__id=1;
 var q=n.querySelector('[data-v=search]');if(q)q.style.display='none';
-var b=document.createElement('button');b.innerHTML='<i style="font-style:normal;font-size:24px">&#128100;</i>MY ID';n.appendChild(b);
-b.onclick=function(e){e.stopPropagation();var id='';try{id=B.id||localStorage.getItem('bsm_id')||''}catch(x){id=localStorage.getItem('bsm_id')||''}
-open('<h3>MY ID</h3><div class="tx" style="font-size:20px;font-weight:800;text-align:center;margin:10px 0;user-select:all">'+id+'</div><div class="tx" style="margin-bottom:8px">COPY YOUR ID AND SEND IT TO THE OWNER TO BUY A BIRD. THEN ENTER THE CODE YOU GET.</div><div class="row"><button class="b" id="idc">COPY ID</button><button class="b" id="idr">ENTER CODE</button><button class="b g" id="fc">CLOSE</button></div>');
+var b=document.createElement('button');function uid(){var v=localStorage.getItem('bsm_id')||'';if(!v){var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',t='';for(var i=0;i<8;i++)t+=A.charAt(Math.floor(Math.random()*32));v='BSM-'+t.slice(0,4)+'-'+t.slice(4);localStorage.setItem('bsm_id',v)}return v}
+b.innerHTML='<i style="font-style:normal;font-size:22px">&#128100;</i>MY ID<span style="display:block;font-size:8px;color:#fff">'+uid()+'</span>';n.appendChild(b);
+b.onclick=function(e){e.stopPropagation();var id=uid();
+open('<h3>MY ID</h3><div class="tx" style="font-size:22px;color:#fff;font-weight:800;text-align:center;margin:10px 0;user-select:all">'+id+'</div><div class="tx" style="margin-bottom:8px">COPY YOUR ID AND SEND IT TO THE OWNER TO BUY A BIRD. THEN ENTER THE CODE YOU GET.</div><div class="row"><button class="b" id="idc">COPY ID</button><button class="b" id="idr">ENTER CODE</button><button class="b g" id="fc">CLOSE</button></div>');
 document.getElementById('idc').onclick=function(){owCopy(id,'ID COPIED')};document.getElementById('idr').onclick=function(){redeemSheet()};document.getElementById('fc').onclick=close}})();
 (function(){if(window.__th)return;var P=window.Capacitor&&Capacitor.Plugins.BSM,t=document.getElementById('th');if(!P||!t)return;window.__th=1;var last='';
 setInterval(function(){var m=/url\(["']?(.*?)["']?\)/.exec(t.style.backgroundImage||''),u=m?m[1]:'';if(!u||u===last)return;last=u;var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var c=document.createElement('canvas');c.width=290;c.height=396;var g=c.getContext('2d'),k=Math.max(290/i.width,396/i.height);g.drawImage(i,(290-i.width*k)/2,(396-i.height*k)/2,i.width*k,i.height*k);try{P.pic({side:'art',data:c.toDataURL('image/jpeg',.9).split(',')[1]})}catch(e){}};i.src=u},1000)})();
@@ -52,7 +53,7 @@ new MutationObserver(function(){var n=m.classList.contains('open');if(n==open)re
 
 p=jd+'/BsmPlugin.java'; s=open(p).read()
 new=r'''    static BsmPlugin self;
-    static final String HOOK = "(function(){if(window.__c)return;var a=document.getElementById('au'),P=window.Capacitor&&Capacitor.Plugins.BSM;if(!a||!P)return;window.__c=1;function s(){if(!a.currentSrc)return;var g=function(i){var e=document.getElementById(i);return e?e.textContent:''},c=null;try{c=curS()}catch(e){}P.card({on:!a.paused,title:c&&c.name||g('now')||'SONG',artist:g('sub'),src:a.currentSrc,pos:Math.floor(a.currentTime||0),dur:Math.floor(a.duration||0)})}['play','pause','loadedmetadata','seeked'].forEach(function(e){a.addEventListener(e,s)});setInterval(function(){if(!a.paused)s()},1000);s()})()";
+    static final String HOOK = "(function(){if(window.__c)return;var a=document.getElementById('au'),P=window.Capacitor&&Capacitor.Plugins.BSM;if(!a||!P)return;window.__c=1;function s(){if(!a.currentSrc)return;var g=function(i){var e=document.getElementById(i);return e?e.textContent:''},c=null;try{c=curS()}catch(e){}var sh=false,rp=false;try{sh=!!shuf;rp=!!rep}catch(e){}P.card({shuf:sh,rep:rp,on:!a.paused,title:c&&c.name||g('now')||'SONG',artist:g('sub'),src:a.currentSrc,pos:Math.floor(a.currentTime||0),dur:Math.floor(a.duration||0)})}['play','pause','loadedmetadata','seeked'].forEach(function(e){a.addEventListener(e,s)});['shuf','rep'].forEach(function(i){var e=document.getElementById(i);if(e)e.addEventListener('click',function(){setTimeout(s,150)})});setInterval(function(){if(!a.paused)s()},1000);s()})()";
 
     static void js(final String code) {
         if (self == null) return;
@@ -109,6 +110,8 @@ new=r'''    static BsmPlugin self;
             playing = true;
             Intent i = new Intent(c, MusicService.class);
             i.putExtra("on", on);
+            i.putExtra("shuf", Boolean.TRUE.equals(call.getBoolean("shuf", false)));
+            i.putExtra("rep", Boolean.TRUE.equals(call.getBoolean("rep", false)));
             i.putExtra("title", call.getString("title", ""));
             i.putExtra("artist", call.getString("artist", ""));
             i.putExtra("src", call.getString("src", ""));
@@ -131,13 +134,13 @@ assert n==1; open(p,'w').write(s)
 p=jd+'/MusicService.java'; s=open(p).read()
 # top section (silent), so the phone is more likely to show it already open
 assert 'IMPORTANCE_LOW' in s
-s=s.replace('"bsm_play"','"bsm_play2"')
-s,n=re.subn(r'(\n\s*)(\w+)\.createNotificationChannel\((\w+)\);',lambda m:m[1]+m[3]+'.setSound(null, null);'+m[1]+m[2]+'.createNotificationChannel('+m[3]+');',s)
+s=s.replace('"bsm_play"','"bsm_play3"')
+s,n=re.subn(r'(\n\s*)(\w+)\.createNotificationChannel\((\w+)\);',lambda m:m[1]+m[3]+'.setSound(null, null);'+m[1]+m[3]+'.setLockscreenVisibility(1);'+m[1]+m[2]+'.createNotificationChannel('+m[3]+');',s)
 s=s.replace('IMPORTANCE_LOW','IMPORTANCE_DEFAULT')
 print('channel',n)
 draw=r'''    Bitmap thumb, photo, other, mine;
     String src = "", artist = "";
-    boolean on = true;
+    boolean on = true, shuf = false, loop = false;
     int pos = 0, dur = 0, idx = -1;
 
     void load() {
@@ -253,9 +256,9 @@ draw=r'''    Bitmap thumb, photo, other, mine;
     }
 
     Bitmap card() {
-        Bitmap out = Bitmap.createBitmap(640, 362, Bitmap.Config.ARGB_8888);
+        Bitmap out = Bitmap.createBitmap(900, 509, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
-        c.scale(0.64f, 0.64f);
+        c.scale(0.9f, 0.9f);
         Paint p = new Paint(1);
         RectF all = new RectF(12, 12, 988, 446);
         Path clip = new Path();
@@ -290,27 +293,32 @@ draw=r'''    Bitmap thumb, photo, other, mine;
         text(c, title, 345, 145, 46, 0xff00e5ff, 0xffff3cdc, 370);
         text(c, artist + "  \u2661", 352, 210, 38, 0xff50d2ff, 0xffd26eff, 300);
         p.setColor(0xffff2bd6);
-        text(c, "\u21c4", 354, 307, 48, 0xffff2bd6, 0xffff2bd6, 60);
-        text(c, "\u21bb", 690, 307, 50, 0xffff2bd6, 0xffff2bd6, 60);
+        text(c, "\u21c4", 431, 339, 48, shuf ? 0xffff2bd6 : 0x99ffffff, shuf ? 0xffff2bd6 : 0x99ffffff, 60);
+        text(c, "\u21bb", 835, 339, 50, loop ? 0xffff2bd6 : 0x99ffffff, loop ? 0xffff2bd6 : 0x99ffffff, 60);
+        p.setColor(0xffff2bd6);
+        if (shuf) c.drawCircle(455, 360, 6, p);
+        if (loop) c.drawCircle(857, 360, 6, p);
         p.setColor(-1);
-        c.drawRect(419, 266, 422, 314, p);
-        skip(c, p, 475, -1);
-        skip(c, p, 635, 1);
+        c.save();
+        c.translate(0, 32);
+        skip(c, p, 555, -1);
+        skip(c, p, 757, 1);
         if (on) {
-            c.drawRect(537, 270, 547, 310, p);
-            c.drawRect(561, 270, 571, 310, p);
+            c.drawRect(639, 270, 649, 310, p);
+            c.drawRect(663, 270, 673, 310, p);
         } else {
             Path tri = new Path();
-            tri.moveTo(540, 268);
-            tri.lineTo(576, 290);
-            tri.lineTo(540, 312);
+            tri.moveTo(642, 268);
+            tri.lineTo(678, 290);
+            tri.lineTo(642, 312);
             tri.close();
             c.drawPath(tri, p);
         }
         p.setStyle(Paint.Style.STROKE);
         p.setColor(0xffff2bd6);
         p.setStrokeWidth(6);
-        c.drawCircle(554, 290, 44, p);
+        c.drawCircle(656, 290, 44, p);
+        c.restore();
         p.setStyle(Paint.Style.FILL);
         text(c, time(pos), 345, 417, 26, -1, -1, 90);
         text(c, time(dur), 890, 417, 26, -1, -1, 90);
@@ -345,10 +353,15 @@ s=s.replace('        return b.build();','''        RemoteViews v = new RemoteVie
             Intent a = new Intent(this, MusicService.class).setAction(acts[i]);
             v.setOnClickPendingIntent(ids[i], PendingIntent.getService(this, i + 1, a, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
         }
+        for (int i = 0; i < 12; i++) {
+            Intent a = new Intent(this, MusicService.class).setAction("k" + i);
+            v.setOnClickPendingIntent(getResources().getIdentifier("k" + i, "id", getPackageName()), PendingIntent.getService(this, 20 + i, a, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+        }
         b.setCustomBigContentView(v);
         if (Build.VERSION.SDK_INT >= 24) b.setStyle(new Notification.DecoratedCustomViewStyle());
         session();
         b.setOnlyAlertOnce(true);
+        b.setVisibility(Notification.VISIBILITY_PUBLIC);
         return b.build();''')
 start=r'''    public int onStartCommand(Intent intent, int flags, int startId) {
         String act = intent == null ? null : intent.getAction();
@@ -362,6 +375,8 @@ start=r'''    public int onStartCommand(Intent intent, int flags, int startId) {
                 stopSelf();
             } else if (act.equals("play")) {
                 BsmPlugin.js("var a=document.getElementById('au');a.paused?a.play():a.pause()");
+            } else if (act.startsWith("k")) {
+                BsmPlugin.js("var a=document.getElementById('au');if(a.duration)a.currentTime=a.duration*(" + act.substring(1) + "+0.5)/12");
             } else {
                 BsmPlugin.js("document.getElementById('" + act + "').click()");
             }
@@ -371,6 +386,8 @@ start=r'''    public int onStartCommand(Intent intent, int flags, int startId) {
             title = intent.getStringExtra("title");
             artist = intent.getStringExtra("artist");
             on = intent.getBooleanExtra("on", true);
+            shuf = intent.getBooleanExtra("shuf", false);
+            loop = intent.getBooleanExtra("rep", false);
             pos = intent.getIntExtra("pos", 0);
             dur = intent.getIntExtra("dur", 0);
             String n = intent.getStringExtra("src");
