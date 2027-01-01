@@ -55,6 +55,8 @@ p=jd+'/BsmPlugin.java'; s=open(p).read()
 new=r'''    static BsmPlugin self;
     static final String HOOK = "(function(){if(window.__c)return;var a=document.getElementById('au'),P=window.Capacitor&&Capacitor.Plugins.BSM;if(!a||!P)return;window.__c=1;function s(){if(!a.currentSrc)return;var g=function(i){var e=document.getElementById(i);return e?e.textContent:''},c=null;try{c=curS()}catch(e){}var sh=false,rp=false;try{sh=!!shuf;rp=!!rep}catch(e){}P.card({shuf:sh,rep:rp,on:!a.paused,title:c&&c.name||g('now')||'SONG',artist:g('sub'),src:a.currentSrc,pos:Math.floor(a.currentTime||0),dur:Math.floor(a.duration||0)})}['play','pause','loadedmetadata','seeked'].forEach(function(e){a.addEventListener(e,s)});['shuf','rep'].forEach(function(i){var e=document.getElementById(i);if(e)e.addEventListener('click',function(){setTimeout(s,150)})});setInterval(function(){if(!a.paused)s()},1000);s()})()";
 
+    static final String PLAY = "(function(){var a=document.getElementById('au'),t=a.currentTime;function again(){a.load();a.addEventListener('loadedmetadata',function(){a.currentTime=t;a.play()},{once:true})}var p=a.play();if(p)p.catch(again);setTimeout(function(){if(!a.paused&&a.currentTime===t)again()},2500)})()";
+
     static void js(final String code) {
         if (self == null) return;
         final android.webkit.WebView w = self.getBridge().getWebView();
@@ -64,6 +66,7 @@ new=r'''    static BsmPlugin self;
     @Override
     public void load() {
         self = this;
+        if (Build.VERSION.SDK_INT >= 26) getBridge().getWebView().setRendererPriorityPolicy(android.webkit.WebView.RENDERER_PRIORITY_IMPORTANT, false);
         final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
         h.postDelayed(new Runnable() { public void run() { js(HOOK); try { java.io.InputStream in = getContext().getAssets().open("edit.js"); js(new java.util.Scanner(in, "UTF-8").useDelimiter("\\A").next()); in.close(); } catch (Exception e) { } h.postDelayed(this, 3000); } }, 3000);
     }
@@ -184,7 +187,7 @@ draw=r'''    Bitmap thumb, photo, other, mine;
             ms = new android.media.session.MediaSession(this, "bsm");
             ms.setCallback(new android.media.session.MediaSession.Callback() {
                 @Override
-                public void onPlay() { BsmPlugin.js("document.getElementById('au').play()"); }
+                public void onPlay() { BsmPlugin.js(BsmPlugin.PLAY); }
                 @Override
                 public void onPause() { BsmPlugin.js("document.getElementById('au').pause()"); }
                 @Override
@@ -374,7 +377,7 @@ start=r'''    public int onStartCommand(Intent intent, int flags, int startId) {
                 stopForeground(true);
                 stopSelf();
             } else if (act.equals("play")) {
-                BsmPlugin.js("var a=document.getElementById('au');a.paused?a.play():a.pause()");
+                BsmPlugin.js("if(document.getElementById('au').paused){" + BsmPlugin.PLAY + "}else document.getElementById('au').pause()");
             } else if (act.startsWith("k")) {
                 BsmPlugin.js("var a=document.getElementById('au');if(a.duration)a.currentTime=a.duration*(" + act.substring(1) + "+0.5)/12");
             } else {
