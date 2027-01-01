@@ -1174,6 +1174,10 @@ var er=function(){};DB.doc('settings/main').onSnapshot(function(d){var x=d.data(
 DB.collection('songs').orderBy('ts','desc').limit(100).onSnapshot(function(s){comRaw=s.docs.map(function(d){var x=Object.assign({},d.data());x.id=d.id;x.shared=1;return x});comF();render()},er);
 DB.collection('likes').onSnapshot(function(s){lk={};s.docs.forEach(function(d){var x=d.data(),l=lk[x.song]||(lk[x.song]={n:0,m:0});l.n++;if(x.user===me)l.m=1});xr()},er);
 DB.collection('comments').orderBy('ts').onSnapshot(function(s){cm={};s.docs.forEach(function(d){var x=d.data();(cm[x.song]=cm[x.song]||[]).push(x)});xr()},er)}).catch(function(){})}
+
+/* door for fix.js and the app extras */
+[['items',function(){return items}],['cid',function(){return cid}],['shuf',function(){return shuf}],['rep',function(){return rep}]].forEach(function(h){try{Object.defineProperty(window,h[0],{get:h[1],configurable:true})}catch(e){}});
+window.render=render;window.put=put;window.open=open;window.close=close;window.msg=msg;window.curS=curS;window.step=step;window.redeemSheet=redeemSheet;window.owCopy=owCopy;
 })();
 </script><script src="wallpapers.js"></script>
 <script src="fix.js"></script>
