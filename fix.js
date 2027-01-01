@@ -52,3 +52,9 @@ setTimeout(scan,3000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&Date.now()-lastScan>60000)scan()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+
+/* NIGHT SUKOON: the LOVE circle gets a new name, and uploaded songs go into it */
+(function(){var box=document.getElementById('cats');if(!box)return;
+function r(){[].forEach.call(box.querySelectorAll('.cat>div:last-child'),function(d){if(d.textContent.trim()==='LOVE'){d.textContent='NIGHT SUKOON';d.style.cssText='white-space:normal;overflow:visible;font-size:10px;line-height:1.3;text-align:center'}})}
+new MutationObserver(r).observe(box,{childList:true,subtree:true});r();
+var p=window.put;if(p)window.put=function(o){if(o&&o.personal&&!o.cat)o.cat='LOVE';return p.apply(this,arguments)}})();
