@@ -1,5 +1,5 @@
 (function(){
-var VER='V8';
+var VER='V9';
 var C=window.Capacitor;
 var apk=!!(C&&C.isNativePlatform&&C.isNativePlatform());
 if(!apk)return;
@@ -142,3 +142,12 @@ setInterval(sync,1000);sync()})();
 (function(){var v=document.getElementById('bgv');if(!v)return;var old=v.getAttribute('src');
 v.addEventListener('error',function(){if(v.getAttribute('src')==='home2.mp4'){v.src=old;v.play().catch(function(){})}});
 v.muted=true;v.loop=true;v.src='home2.mp4';v.play().catch(function(){})})();
+
+/* smoother crop (large photos are shrunk first), quicker tap response */
+(function(){var st=document.createElement('style');
+st.textContent='button,.nav button,.cat,.it,[onclick]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:active,.cat:active,.it:active{transform:scale(.94)}';
+document.head.appendChild(st);
+var cib=window.createImageBitmap;if(!cib)return;
+window.createImageBitmap=function(x){if(arguments.length!==1||!(x instanceof Blob))return cib.apply(window,arguments);
+return cib.call(window,x).then(function(im){var k=1600/Math.max(im.width,im.height);if(k>=1)return im;
+return cib.call(window,im,{resizeWidth:Math.round(im.width*k),resizeHeight:Math.round(im.height*k),resizeQuality:'high'}).then(function(s){im.close();return s},function(){return im})})}})();
