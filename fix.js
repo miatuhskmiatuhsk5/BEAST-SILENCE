@@ -1,5 +1,5 @@
 (function(){
-var VER='V10';
+var VER='V11';
 var C=window.Capacitor;
 var apk=!!(C&&C.isNativePlatform&&C.isNativePlatform());
 if(!apk)return;
@@ -157,3 +157,13 @@ return cib.call(window,im,{resizeWidth:Math.round(im.width*k),resizeHeight:Math.
 function fx(s){return typeof s==='string'?s.split(W).join(A):s}
 if(navigator.share){var sh=navigator.share.bind(navigator);navigator.share=function(d){if(d){d=Object.assign({},d);if(d.url)d.url=fx(d.url);if(d.text)d.text=fx(d.text)}return sh(d)}}
 if(navigator.clipboard&&navigator.clipboard.writeText){var wt=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=function(t){return wt(fx(t))}}})();
+
+/* MY ID: take back an old ID */
+(function(){var sh=document.getElementById('sh');if(!sh)return;
+new MutationObserver(function(){var c=document.getElementById('idc');if(!c||document.getElementById('idold'))return;
+var d=document.createElement('div');d.innerHTML='<div class="tx" style="margin-top:10px">HAVE AN OLD ID? PASTE IT HERE</div><input id="idold" placeholder="BSM-XXXX-XXXX" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid var(--red);background:#000;color:#fff;text-align:center;text-transform:uppercase;margin:6px 0"><button class="b" id="idback" style="width:100%">USE OLD ID</button><div class="tx" id="idmsg" style="text-align:center"></div>';
+c.parentNode.parentNode.insertBefore(d,c.parentNode.nextSibling);
+d.querySelector('#idback').onclick=function(){var v=d.querySelector('#idold').value.replace(/\s/g,'').toUpperCase(),m=d.querySelector('#idmsg');
+if(!/^BSM-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(v)){m.textContent='WRONG ID. COPY THE FULL ID';return}
+try{localStorage.setItem('bsm_id',v)}catch(e){m.textContent='COULD NOT SAVE';return}
+m.textContent='ID SAVED. APP IS REOPENING';setTimeout(function(){location.reload()},900)}}).observe(sh,{childList:true,subtree:true})})();
