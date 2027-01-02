@@ -1,5 +1,5 @@
 (function(){
-var VER='V11';
+var VER='V12';
 var C=window.Capacitor;
 var apk=!!(C&&C.isNativePlatform&&C.isNativePlatform());
 if(!apk)return;
@@ -167,3 +167,19 @@ d.querySelector('#idback').onclick=function(){var v=d.querySelector('#idold').va
 if(!/^BSM-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(v)){m.textContent='WRONG ID. COPY THE FULL ID';return}
 try{localStorage.setItem('bsm_id',v)}catch(e){m.textContent='COULD NOT SAVE';return}
 m.textContent='ID SAVED. APP IS REOPENING';setTimeout(function(){location.reload()},900)}}).observe(sh,{childList:true,subtree:true})})();
+
+/* phone fixes: no player slide, round play button, black bar only on list screens, emote loaded whole */
+(function(){var st=document.createElement('style');
+st.textContent='.np.open{animation:none!important}#nowc #nwp{flex:none;width:48px;height:48px;padding:0;border-radius:50%}html.hm .nav,#v-home.on~.nav{background:transparent!important}';
+document.head.appendChild(st);
+var home=document.getElementById('v-home');
+function h(){if(home)document.documentElement.classList.toggle('hm',home.classList.contains('on'))}
+if(home)new MutationObserver(h).observe(home,{attributes:true,attributeFilter:['class']});h();
+var url='';function swap(v){if(url&&v.getAttribute('src')==='emote1.webm'){v.src=url;if(v.autoplay)v.play().catch(function(){})}}
+function all(){[].forEach.call(document.querySelectorAll('video'),swap)}
+fetch('emote1.webm').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){url=URL.createObjectURL(new Blob([b],{type:'video/webm'}));all();
+var sh=document.getElementById('sh');if(sh)new MutationObserver(all).observe(sh,{childList:true,subtree:true})}).catch(function(){})})();
+
+/* home video loaded whole too, so it does not fall back to the old one */
+(function(){var v=document.getElementById('bgv');if(!v)return;
+fetch('home2.mp4').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));v.play().catch(function(){})}).catch(function(){})})();
