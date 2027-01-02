@@ -1,5 +1,5 @@
 (function(){
-var VER='V7';
+var VER='V8';
 var C=window.Capacitor;
 var apk=!!(C&&C.isNativePlatform&&C.isNativePlatform());
 if(!apk)return;
@@ -137,3 +137,8 @@ if(s){if(q('nwn').textContent!==s.name)q('nwn').textContent=s.name;var bg=q('mt'
 ['play','pause','loadedmetadata'].forEach(function(ev){au.addEventListener(ev,sync)});
 document.addEventListener('click',function(){setTimeout(sync,60)},true);
 setInterval(sync,1000);sync()})();
+
+/* new home background video (slowed); old one stays only if the new file cannot load */
+(function(){var v=document.getElementById('bgv');if(!v)return;var old=v.getAttribute('src');
+v.addEventListener('error',function(){if(v.getAttribute('src')==='home2.mp4'){v.src=old;v.play().catch(function(){})}});
+v.muted=true;v.loop=true;v.src='home2.mp4';v.play().catch(function(){})})();
