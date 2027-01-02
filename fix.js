@@ -1,5 +1,5 @@
 (function(){
-var VER='V5';
+var VER='V6';
 var C=window.Capacitor;
 var apk=!!(C&&C.isNativePlatform&&C.isNativePlatform());
 if(!apk)return;
@@ -70,12 +70,15 @@ function all(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ret
 function song(){try{return cid?String(cid):''}catch(e){return ''}}
 function list(){return all()[song()]||[]}
 function keep(l){var a=all();a[song()]=l;localStorage.setItem(KEY,JSON.stringify(a))}
-var v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+var BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',wt=0;
+var v=document.createElement('video');v.poster=BLANK;v.muted=true;v.playsInline=true;v.preload='auto';
 v.style.cssText='position:fixed;left:50%;top:48%;height:31vh;transform:translate(-50%,-50%);pointer-events:none;z-index:60;display:none;background:transparent';
 document.body.appendChild(v);
 var on=false,prev=0,playing='';
-function hide(){on=false;v.pause();v.style.display='none'}
-function show(id){var e=EM.filter(function(x){return x.id===id})[0]||EM[0];if(v.getAttribute('src')!==e.file)v.src=e.file;v.currentTime=0;v.style.display='block';on=true;v.play().catch(function(){})}
+function hide(){on=false;clearTimeout(wt);v.pause();v.style.display='none'}
+function show(id){var e=EM.filter(function(x){return x.id===id})[0]||EM[0];if(v.getAttribute('src')!==e.file)v.src=e.file;v.currentTime=0;v.style.opacity='0';v.style.display='block';on=true;v.play().catch(function(){});
+clearTimeout(wt);wt=setTimeout(function(){if(on&&v.style.opacity==='0'){msg('EMOTE ERROR '+v.readyState+'-'+(v.error?v.error.code:0)+(v.paused?' PAUSED':''));hide()}},6000)}
+v.addEventListener('timeupdate',function(){if(v.currentTime>0)v.style.opacity='1'});
 v.onended=hide;
 au.addEventListener('timeupdate',function(){var t=au.currentTime,s=song();if(s!==playing){playing=s;prev=0;hide()}
 if(!au.paused&&t>prev&&t-prev<2)list().forEach(function(m){var at=m.end?au.duration-m.t:m.t;if(at>prev&&at<=t||(prev===0&&at===0))show(m.e)});prev=t});
@@ -83,7 +86,7 @@ au.addEventListener('pause',function(){if(on)v.pause()});au.addEventListener('pl
 au.addEventListener('ended',hide);au.addEventListener('emptied',function(){prev=0;hide()});
 function fmt(s){return Math.floor(s/60)+':'+('0'+Math.floor(s%60)).slice(-2)}
 function shop(){var l=list();
-open('<h3>EMOTE SHOP</h3><div class="tx" style="text-align:center">ROSE PROPOSE (FREE SAMPLE)</div><video src="emote1.webm" autoplay loop muted playsinline style="display:block;height:150px;margin:4px auto"></video>'
+open('<h3>EMOTE SHOP</h3><div class="tx" style="text-align:center">ROSE PROPOSE (FREE SAMPLE)</div><video poster="'+BLANK+'" src="emote1.webm" autoplay loop muted playsinline style="display:block;height:150px;margin:4px auto"></video>'
 +'<div class="tx">PLAY A SONG, THEN SET WHEN THE EMOTE APPEARS</div><div class="row" style="align-items:center"><input id="em" type="number" min="0" placeholder="MIN" style="width:70px;padding:8px"><input id="es" type="number" min="0" placeholder="SEC" style="width:70px;padding:8px"><button class="b" id="enow">CURRENT TIME</button></div>'
 +'<div class="row"><button class="b" id="eadd">SAVE TIME</button><button class="b" id="eend">BEFORE END</button><button class="b" id="etry">PREVIEW</button></div>'
 +l.map(function(m,i){return '<div class="row"><span class="tx">'+(m.end?fmt(m.t)+' BEFORE END':'AT '+fmt(m.t))+'</span><button class="b g" data-ed="'+i+'">DELETE</button></div>'}).join('')
