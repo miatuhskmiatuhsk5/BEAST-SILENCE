@@ -1,5 +1,5 @@
 (function(){
-var VER='V6';
+var VER='V7';
 var C=window.Capacitor;
 var apk=!!(C&&C.isNativePlatform&&C.isNativePlatform());
 if(!apk)return;
@@ -72,7 +72,7 @@ function list(){return all()[song()]||[]}
 function keep(l){var a=all();a[song()]=l;localStorage.setItem(KEY,JSON.stringify(a))}
 var BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',wt=0;
 var v=document.createElement('video');v.poster=BLANK;v.muted=true;v.playsInline=true;v.preload='auto';
-v.style.cssText='position:fixed;left:50%;top:48%;height:31vh;transform:translate(-50%,-50%);pointer-events:none;z-index:60;display:none;background:transparent';
+v.style.cssText='position:fixed;left:50%;top:48%;height:42vh;transform:translate(-50%,-50%);pointer-events:none;z-index:60;display:none;background:transparent';
 document.body.appendChild(v);
 var on=false,prev=0,playing='';
 function hide(){on=false;clearTimeout(wt);v.pause();v.style.display='none'}
@@ -112,3 +112,28 @@ setInterval(function(){var s=!!np&&au.paused&&np.getClientRects().length>0&&getC
 if(s){[].forEach.call(np.querySelectorAll('video'),function(x){if(!x.paused){x.pause();if(stopped.indexOf(x)<0)stopped.push(x)}})}
 if(s===still)return;still=s;document.documentElement.classList.toggle('stp',s);
 if(!s){var h=held;held={};for(var k in h)raf(h[k]);stopped.forEach(function(x){x.play().catch(function(){})});stopped=[]}},400)})();
+
+/* HOME + LIBRARY: plain white still text, solid black bottom bar, now-playing card, ID only inside MY ID */
+(function(){var au=document.getElementById('au'),cnt=document.getElementById('cnt'),mini=document.getElementById('mini'),home=document.getElementById('v-home');if(!au||!cnt||!mini||!home)return;
+var T=['header','header *','.wrap h2','.wrap h3','#v-home .nm','#v-home .cat>div:last-child','#v-home label','#v-home label *','#v-home .tx','#v-home #pnw *','#v-lib *','#mn','.nav button','.nav button span','#nowc div'];
+var st=document.createElement('style');
+st.textContent=T.join(',')+'{animation:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 3px #000!important;filter:none!important}'
++'header h1,header h1 *,header p,.wrap h2,.wrap h3,.nm,.cat>div:last-child,#pnw .tg{background:none!important}'
++'#v-lib *::before,#v-lib *::after{animation:none!important}'
++'.nav{background:#000!important;z-index:5!important}.nav button.on{border-bottom:2px solid #fff}'
++'html.nw #cnt,html.nw.hm #mini{display:none!important}';
+document.head.appendChild(st);
+var c=document.createElement('div');c.id='nowc';c.style.cssText='display:none;margin:6px 0 4px;padding:8px 10px;background:rgba(0,0,0,.55);border:1px solid var(--red);border-radius:14px;align-items:center;gap:10px';
+c.innerHTML='<div id="nwt" style="width:46px;height:46px;border-radius:50%;flex:none"></div><div style="flex:1;min-width:0"><div style="font-size:11px">NOW PLAYING</div><div id="nwn" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div></div><button class="b" id="nwp"></button>';
+cnt.parentNode.insertBefore(c,cnt);
+var q=function(i){return document.getElementById(i)};
+c.onclick=function(){mini.click()};
+q('nwp').onclick=function(e){e.stopPropagation();au.paused?au.play():au.pause();sync()};
+function sync(){var s=null;try{s=curS()}catch(e){}
+var h=document.documentElement;h.classList.toggle('nw',!!s);h.classList.toggle('hm',home.classList.contains('on'));
+c.style.display=s?'flex':'none';
+if(s){if(q('nwn').textContent!==s.name)q('nwn').textContent=s.name;var bg=q('mt').style.background;if(q('nwt').style.background!==bg)q('nwt').style.background=bg;var ic=au.paused?'\u25B6':'\u275A\u275A';if(q('nwp').textContent!==ic)q('nwp').textContent=ic}
+[].forEach.call(document.querySelectorAll('.nav button'),function(b){if(b.textContent.indexOf('MY ID')>-1){var p=b.querySelector('span');if(p&&p.style.display!=='none')p.style.display='none'}})}
+['play','pause','loadedmetadata'].forEach(function(ev){au.addEventListener(ev,sync)});
+document.addEventListener('click',function(){setTimeout(sync,60)},true);
+setInterval(sync,1000);sync()})();
