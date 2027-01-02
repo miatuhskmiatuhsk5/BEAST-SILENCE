@@ -1,5 +1,5 @@
 (function(){
-var VER='V14';
+var VER='V15';
 var C=window.Capacitor;
 var apk=!!(C&&C.isNativePlatform&&C.isNativePlatform());
 if(!apk)return;
@@ -230,7 +230,7 @@ var n=c.sampleRate*1.8|0,ir=c.createBuffer(2,n,c.sampleRate);for(var h=0;h<2;h++
 bass.type='lowshelf';bass.frequency.value=160;src.connect(inp);inp.connect(dry);dry.connect(bass);pin.connect(bass);
 bass.connect(f[0]);f[0].connect(f[1]);f[1].connect(f[2]);f[2].connect(pre);f[2].connect(rv);rv.connect(rg);rg.connect(pre);pre.connect(pan);pan.connect(out);
 lfo.frequency.value=.12;lfo.connect(lg);lg.connect(pan.pan);lfo.start();
-G={c:c,inp:inp,dry:dry,pin:pin,bass:bass,f:f,rg:rg,lg:lg,pre:pre,T:T,ps:[]};set();return out}
+G={src:src,out:out,c:c,inp:inp,dry:dry,pin:pin,bass:bass,f:f,rg:rg,lg:lg,pre:pre,T:T,ps:[]};set();return out}
 function shifter(){var c=G.c,T=G.T,r=Math.pow(2,S.pitch/12),D0=Math.abs(r-1)*T,n=T*c.sampleRate|0;G.ps.forEach(function(s){try{s.stop()}catch(e){}s.disconnect()});G.ps=[];
 G.dry.gain.value=S.pitch?0:1;G.pin.gain.value=S.pitch?1:0;if(!S.pitch)return;var t=c.currentTime+.05;
 [0,1].forEach(function(j){var m=c.createBuffer(1,n,c.sampleRate),w=c.createBuffer(1,n,c.sampleRate),md=m.getChannelData(0),wd=w.getChannelData(0);
@@ -238,7 +238,7 @@ for(var i=0;i<n;i++){var x=i/n;md[i]=D0*(r>1?1-x:x);wd[i]=Math.sin(Math.PI*x)}
 var dl=c.createDelay(1),g=c.createGain(),a=c.createBufferSource(),b=c.createBufferSource();dl.delayTime.value=0;g.gain.value=0;a.buffer=m;b.buffer=w;a.loop=b.loop=true;
 G.inp.connect(dl);dl.connect(g);g.connect(G.pin);a.connect(dl.delayTime);b.connect(g.gain);a.start(t+j*T/2);b.start(t+j*T/2);G.ps.push(a,b,dl,g)})}
 function rate(){var r=S.sp===1?.85:S.sp===2?1.25:0;if(!r)return;au.preservesPitch=false;au.webkitPreservesPitch=false;au.playbackRate=r}
-function set(){if(!G)return;G.bass.gain.value=S.bass;G.f.forEach(function(x,i){x.gain.value=eqs[S.eq][i]});G.rg.gain.value=wet[S.echo];G.lg.gain.value=S.d8/10;G.pre.gain.value=Math.pow(10,-Math.max(S.bass,eqs[S.eq][0])/30);shifter()}
+function set(){if(!G)return;G.bass.gain.value=S.bass;G.f.forEach(function(x,i){x.gain.value=eqs[S.eq][i]});G.rg.gain.value=wet[S.echo];G.lg.gain.value=S.d8/10;G.src.disconnect();G.src.connect(used()?G.inp:G.out);G.pre.gain.value=Math.pow(10,-Math.max(S.bass,eqs[S.eq][0])/30);shifter()}
 AC.prototype.createMediaElementSource=function(el){var s=cr.call(this,el);if(el!==au||G)return s;var out=chain(this,s),cn=out.connect.bind(out);out.toApp=cn;return out};
 function used(){return S.pitch||S.bass||S.eq||S.echo||S.d8||S.sp}
 function attach(){if(G){G.c.resume();return}var u=au.currentSrc;if(!u)return;
@@ -252,10 +252,11 @@ function sl(t,key,a,b){var l=D.createElement('div'),i=D.createElement('input');f
 function bt(t,f){var e=D.createElement('button');e.className='b';e.textContent=t;e.style.cssText='margin:0 6px 8px 0';e.onclick=function(){f(e)};p.appendChild(e)}
 var pass=false;
 function draw(){p.innerHTML='';bt('BARS ON / OFF',function(){pass=true;btn.click();pass=false});bt('CLOSE',function(){p.style.display='none'});
-bt('RESET',function(){var was=S.sp;for(var k in S)S[k]=0;if(was){au.playbackRate=1;au.preservesPitch=true}save();draw()});
-sl('VOICE (- DEEP / + KID)','pitch',-5,8);sl('BASS BOOST','bass',0,15);sl('ECHO (1-3)','echo',0,3);sl('8D AUDIO','d8',0,10);
+bt('ORIGINAL SOUND (ALL OFF)',function(){var was=S.sp;for(var k in S)S[k]=0;if(was){au.playbackRate=1;au.preservesPitch=true}save();draw()});
+sl('VOICE (- DEEP / + KID)','pitch',-5,8);bt('VOICE OFF',function(){S.pitch=0;save();draw()});
+sl('BASS BOOST','bass',0,15);sl('ECHO (1-3)','echo',0,3);sl('8D AUDIO','d8',0,10);
 var N=['NORMAL','BASS','VOCAL','ROCK','PARTY'];bt('EQ: '+N[S.eq],function(e){S.eq=(S.eq+1)%5;e.textContent='EQ: '+N[S.eq];save()});
-var M=['SPEED: NORMAL','SLOWED + REVERB','NIGHTCORE'];bt(M[S.sp],function(){S.sp=(S.sp+1)%3;if(S.sp===1&&!S.echo)S.echo=1;if(!S.sp){au.playbackRate=1;au.preservesPitch=true}save();rate();draw()})}
+var M=['SPEED: NORMAL','SLOWED + REVERB','NIGHTCORE'];bt(M[S.sp],function(){S.sp=(S.sp+1)%3;if(S.sp===1&&!S.echo)S.echo=1;else if(S.sp!==1&&S.echo===1)S.echo=0;if(!S.sp){au.playbackRate=1;au.preservesPitch=true}save();rate();draw()})}
 btn.addEventListener('click',function(e){if(pass)return;e.stopImmediatePropagation();e.preventDefault();draw();p.style.display='block'},true);
 D.getElementById('npx').addEventListener('click',function(){p.style.display='none'});
 }catch(e){}})();
