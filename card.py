@@ -396,7 +396,9 @@ start=r'''    public int onStartCommand(Intent intent, int flags, int startId) {
             String n = intent.getStringExtra("src");
             if (n != null && !n.equals(src)) {
                 src = n;
-                idx++;
+                android.content.SharedPreferences sp = getSharedPreferences("bsm_card", 0);
+                idx = (sp.getInt("i", -1) + 1) % 20;
+                sp.edit().putInt("i", idx).apply();
                 load();
             }
         }

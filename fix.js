@@ -1,5 +1,5 @@
 (function(){
-var VER='V9';
+var VER='V10';
 var C=window.Capacitor;
 var apk=!!(C&&C.isNativePlatform&&C.isNativePlatform());
 if(!apk)return;
@@ -151,3 +151,9 @@ var cib=window.createImageBitmap;if(!cib)return;
 window.createImageBitmap=function(x){if(arguments.length!==1||!(x instanceof Blob))return cib.apply(window,arguments);
 return cib.call(window,x).then(function(im){var k=1600/Math.max(im.width,im.height);if(k>=1)return im;
 return cib.call(window,im,{resizeWidth:Math.round(im.width*k),resizeHeight:Math.round(im.height*k),resizeQuality:'high'}).then(function(s){im.close();return s},function(){return im})})}})();
+
+/* share sends the APK download link instead of the web page */
+(function(){var W='https://miatuhskmiatuhsk5.github.io/BEAST-SILENCE/',A='https://github.com/miatuhskmiatuhsk5/BEAST-SILENCE/releases/latest/download/BEAST-SILENCE.apk';
+function fx(s){return typeof s==='string'?s.split(W).join(A):s}
+if(navigator.share){var sh=navigator.share.bind(navigator);navigator.share=function(d){if(d){d=Object.assign({},d);if(d.url)d.url=fx(d.url);if(d.text)d.text=fx(d.text)}return sh(d)}}
+if(navigator.clipboard&&navigator.clipboard.writeText){var wt=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=function(t){return wt(fx(t))}}})();
